@@ -1,6 +1,6 @@
 # Restock prices
 
-Australian supermarket prices for [Restock](https://github.com/d-plenty/Restock): Coles, Woolworths and Aldi,
+Australian supermarket prices for [Restock](https://plentysoftware.org/restock/): Coles, Woolworths and Aldi,
 collected every Thursday and added to every night from the prices Restock phones send back. One file per
 shop with products, sizes, barcodes (where the shop shows them) and price history. Restock's **Shared prices**
 (Settings → Privacy and sharing) uses it to know a product's usual price and usual sale price straight
@@ -103,7 +103,7 @@ any long password, typed into the price helper phone too; `FEEDBACK_PASSWORD` th
 The token is only ever used for each pull and push; it isn't saved in the repo copy in the volume (0.10.1 takes out a copy an
 older version saved there), and from 0.10.5 it's handed to git in its environment, never on its command line.
 Port 8790 takes the price helper's uploads, the prices phones send back and the app's feedback: put it behind your reverse proxy with HTTPS
-(for example `https://restock-prices.plenty.family`).
+(for example `https://restock-prices.example.com`).
 
 ```
 docker exec restock-prices node collect.mjs run              # all shops now
@@ -119,7 +119,7 @@ docker logs restock-prices                                   # what it did
 | `RUN_DAY` / `RUN_TIME` | `thu` / `01:00` | when (the container's `TZ`) |
 | `RETRY_DAY` | `fri` | the retry for a shop that failed or came back short |
 | `DELAY_MS` | `1500` | pause between requests to a shop |
-| `GIT_REPO` | `d-plenty/restock-prices` | where to push |
+| `GIT_REPO` | `plentysoftware/restock-prices` | where to push |
 | `WOOLWORTHS_SOURCE` | `hotprices` | `site` reads Woolworths' own pages instead (Woolworths turns those away) |
 | `COLES_SOURCE` | `auto` | `auto`: Coles' site, hotprices.org if Coles blocks it. `site` or `hotprices` for one only |
 | `ALDI_WORDS` | a list of about 120 | the words Aldi is searched with |

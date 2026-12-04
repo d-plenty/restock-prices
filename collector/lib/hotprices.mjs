@@ -42,7 +42,7 @@ export function fromHotprices(chain, it) {
 }
 
 export async function* fromHotpricesFile(chain, http, log) {
-  const res = await (http.fetch ?? fetch)(HOTPRICES[chain], { headers: { 'User-Agent': 'RestockPrices/1.0 (+https://github.com/d-plenty/restock-prices)' } });
+  const res = await (http.fetch ?? fetch)(HOTPRICES[chain], { headers: { 'User-Agent': 'RestockPrices/1.0 (+https://github.com/plentysoftware/restock-prices)' } });
   http.requests = (http.requests ?? 0) + 1;
   if (!res.ok) throw new Error(`${chain}: hotprices.org answered HTTP ${res.status}`);
   const buf = Buffer.from(await res.arrayBuffer());

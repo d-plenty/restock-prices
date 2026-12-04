@@ -4,7 +4,7 @@
 # Restock phones sent back and publishes the day-one files again.
 services:
   restock-prices:
-    image: ghcr.io/d-plenty/restock-prices:latest
+    image: ghcr.io/plentysoftware/restock-prices:latest
     container_name: restock-prices
     restart: unless-stopped
     environment:
@@ -14,7 +14,7 @@ services:
       - RUN_TIME=01:00
       - RETRY_DAY=fri
       - DELAY_MS=1500                        # pause between requests to a shop, in milliseconds
-      - GIT_REPO=d-plenty/restock-prices
+      - GIT_REPO=plentysoftware/restock-prices
       - GITHUB_TOKEN=${GITHUB_TOKEN}         # in Dockge's .env box: a fine-grained token, this repo only, Contents read and write
       - HELPER_KEY=${HELPER_KEY}             # in Dockge's .env box: any long password, typed into the price helper phone too
       - HELPER_PORT=8790

@@ -2,7 +2,7 @@
 // (the shop's own session cookies, as any browser keeps them), retries with back-off, and a clear
 // stop when the shop says no. No logins and nothing that pretends to be a person.
 
-const UA = process.env.USER_AGENT || 'RestockPrices/1.0 (+https://github.com/d-plenty/restock-prices; weekly price collection for a family app)';
+const UA = process.env.USER_AGENT || 'RestockPrices/1.0 (+https://github.com/plentysoftware/restock-prices; weekly price collection for a family app)';
 
 export class ShopBlocked extends Error {
   constructor(shop, why) {
